@@ -12,9 +12,24 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "dev": "node index.js"
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js"
   },
   "devDependencies": {
+    "nodemon": "^3.1.14",
     "prettier": "3.10.1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mailgen": "^2.0.36",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.2",
+    "nodemailer": "^10.6.3",
+    "zod": "^4.6.7"
   }
 }

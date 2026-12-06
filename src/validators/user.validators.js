@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const registerUserSchema = z.object({
+const registerUserSchema = z.object({
   username: z
     .string()
     .trim()
@@ -15,8 +15,36 @@ export const registerUserSchema = z.object({
   fullname: z.string().trim().optional(),
 });
 
-export const loginUserSchema = z.object({
+const loginUserSchema = z.object({
   email: z.email().trim().toLowerCase(),
 
   password: z.string().min(8),
 });
+
+const userChangeCurrentPasswordSchema = z.object({
+  oldPassword: z
+    .string()
+    .min(8, { message: "password must be at least 8 characters long" }),
+
+  newPassword: z
+    .string()
+    .min(8, { message: "password must be at least 8 characters long" }),
+});
+
+const userForgotPasswordSchema = z.object({
+  email: z.email().trim().toLowerCase(),
+})
+
+const userResetForgotPasswordSchema = z.object({
+  newPassword: z
+    .string()
+    .min(8, { message: "password must be at least 8 characters long" }),
+});
+
+
+
+
+export { registerUserSchema, loginUserSchema,
+   userChangeCurrentPasswordSchema,
+    userForgotPasswordSchema,
+  userResetForgotPasswordSchema };

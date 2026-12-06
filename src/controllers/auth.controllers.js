@@ -9,7 +9,7 @@ import {
 import crypto from "crypto";
 import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
-import { use } from "react";
+
 
 const getAccessandRefreshTokens = async (userId) => {
   const user = await User.findById(userId);
@@ -193,7 +193,7 @@ const resendEmailVerification = async (req, res) => {
     throw new ApiError("409", "Email already verified");
   }
 
-  const { unHashedToken, hashedToken, tokenExpiry } = generateTemporaryToken();
+  const { unHashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
   user.emailVerificationToken = hashedToken;
   user.emailVerificationTokenExpiry = tokenExpiry;
   await user.save({ validateBeforeSave: false });
@@ -307,8 +307,8 @@ const resetForgotPassword = async (req, res) => {
     .digest("hex"); // Hash the token using SHA-256 algorithm and convert it to a hexadecimal string
 
   const user = await User.findOne(
-    { forgotPasswordToken: hashedToken },
-    { forgotPasswordTokenExpiry: { $gt: Date.now() } },
+    { forgotPasswordToken: hashedToken ,
+     forgotPasswordTokenExpiry: { $gt: Date.now() } },
   );
 
   if (!user) {

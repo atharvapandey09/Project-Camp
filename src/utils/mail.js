@@ -65,7 +65,7 @@ export const emailVerificationtemplate = (username, verificationLink) => {
 };
 
 export const passwordResetTemplate = (username, verificationLink) => {
-  body = {
+  return {body : {
     name: username,
     intro:
       "You have requested to reset your password. Please click the button below to reset your password.",
@@ -79,5 +79,7 @@ export const passwordResetTemplate = (username, verificationLink) => {
     },
     outro:
       "Need help, or have questions? Just reply to this email, we'd love to help.",
-  };
-};
+  }
+}
+}
+

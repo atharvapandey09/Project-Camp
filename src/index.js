@@ -16,6 +16,7 @@ const port = process.env.PORT || 3000
 
 
 
+
 connectDB()
 .then(() => { // if connection is successful, then start the server
     app.listen(port, () => {

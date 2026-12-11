@@ -2,7 +2,9 @@ import express from "express";
 import cors from "cors";
 import healthcheckRoutes from "./routes/healthcheck.routes.js";
 import authRoutes from "./routes/auth.routes.js";
+import projectRoutes from "./routes/project.routes.js"
 import cookieParser from "cookie-parser";
+
 
 
 const app = express();
@@ -30,6 +32,7 @@ app.use(
 
 app.use("/api/v1/healthcheck", healthcheckRoutes);
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/projects", projectRoutes)
 
 // error middleware
 // app.use((err,res, req, next))

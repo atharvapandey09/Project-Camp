@@ -1,5 +1,5 @@
-import ProjectMember from "../models/projectmember.models";
-import { ApiResponse } from "../utils/api-response";
+import ProjectMember from "../models/projectmember.models.js";
+import { ApiResponse } from "../utils/api-response.js";
 
 const requireProjectRole =
   (...roles) => // rest -> for packing

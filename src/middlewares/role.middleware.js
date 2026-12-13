@@ -6,7 +6,7 @@ const requireProjectRole =
   async (req, res, next) => {
     const member = await ProjectMember.findOne({
       user: req.user._id,
-      project: req.params.projectId,
+      project: req.params.projectID,
     });
 
     if (!member || !roles.includes(member.role)) {

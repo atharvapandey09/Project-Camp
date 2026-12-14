@@ -10,7 +10,7 @@ const subTaskSchema = new Schema(
     },
 
     task: {
-      type: (Schema.Types.u = ObjectId),
+      type: Schema.Types.ObjectId,
       ref: "Task",
       required: true,
     },

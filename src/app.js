@@ -3,6 +3,7 @@ import cors from "cors";
 import healthcheckRoutes from "./routes/healthcheck.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import projectRoutes from "./routes/project.routes.js"
+import taskRoutes from "./routes/task.routes.js"
 import cookieParser from "cookie-parser";
 
 
@@ -28,11 +29,10 @@ app.use(
 
 // routes 
 
-
-
 app.use("/api/v1/healthcheck", healthcheckRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/projects", projectRoutes)
+app.use("/api/v1/tasks", taskRoutes)
 
 // error middleware
 // app.use((err,res, req, next))

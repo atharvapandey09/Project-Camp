@@ -7,6 +7,8 @@ import {createProject, updateProject, deleteProject, getAllProjects, getAllProje
 import requireProjectRole from "../middlewares/role.middleware.js";
 import { createProjectSchema, updateProjectSchema, addMemberToProjectSchema, updateMemberRoleSchema} from "../validators/project.validators.js";
 import { UserRolesEnum, AvailableUserRoles } from "../utils/constants.js";
+
+
 const router = Router()
 router.use(verifyJWT) // this middleware will run before all the below mW and controllers
 

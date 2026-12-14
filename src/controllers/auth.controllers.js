@@ -10,7 +10,6 @@ import crypto from "crypto";
 import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
 
-
 const getAccessandRefreshTokens = async (userId) => {
   const user = await User.findById(userId);
   if (!user) throw new ApiError(404, "User not found", []);
@@ -193,7 +192,8 @@ const resendEmailVerification = async (req, res) => {
     throw new ApiError("409", "Email already verified");
   }
 
-  const { unHashedToken, hashedToken, tokenExpiry } = user.generateTemporaryToken();
+  const { unHashedToken, hashedToken, tokenExpiry } =
+    user.generateTemporaryToken();
   user.emailVerificationToken = hashedToken;
   user.emailVerificationTokenExpiry = tokenExpiry;
   await user.save({ validateBeforeSave: false });
@@ -220,7 +220,7 @@ const refreshAccessToken = async (req, res) => {
 
   const decodedToken = jwt.verify(incToken, process.env.REFRESH_TOKEN_SECRET);
 
-  const user = await User.findOne(decodedToken?._id);
+  const user = await User.findById(decodedToken?._id);
   if (!user) {
     throw new ApiError(401, "Invalid token");
   }
@@ -258,7 +258,7 @@ const changeCurrentPassword = async (req, res) => {
   }
 
   user.password = newPassword;
-  await user.save({validateBeforeSave:false}); // pre hook will run here and will detect that password is changed
+  await user.save({ validateBeforeSave: false }); // pre hook will run here and will detect that password is changed
   // hence will hash this newPass and store it in DB
 
   return res
@@ -306,10 +306,10 @@ const resetForgotPassword = async (req, res) => {
     .update(unHashedToken)
     .digest("hex"); // Hash the token using SHA-256 algorithm and convert it to a hexadecimal string
 
-  const user = await User.findOne(
-    { forgotPasswordToken: hashedToken ,
-     forgotPasswordTokenExpiry: { $gt: Date.now() } },
-  );
+  const user = await User.findOne({
+    forgotPasswordToken: hashedToken,
+    forgotPasswordTokenExpiry: { $gt: Date.now() },
+  });
 
   if (!user) {
     throw new ApiError(401, "Invalid verification token");
@@ -320,7 +320,7 @@ const resetForgotPassword = async (req, res) => {
 
   user.password = newPassword;
 
-  await user.save({validateBeforeSave:false});
+  await user.save({ validateBeforeSave: false });
 
   return res
     .status(200)
@@ -337,5 +337,5 @@ export {
   refreshAccessToken,
   forgotPasswordRequest,
   resetForgotPassword,
-  changeCurrentPassword
+  changeCurrentPassword,
 };

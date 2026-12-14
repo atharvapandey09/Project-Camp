@@ -1,5 +1,6 @@
 import mongoose, {Schema} from "mongoose";
 import { AvailableTaskStatus, TaskStatusEnum } from "../utils/constants.js"
+import { _default } from "zod";
 
 const taskSchema = new Schema(
   {
@@ -37,13 +38,13 @@ const taskSchema = new Schema(
         default: TaskStatusEnum.TODO
     },
 
-    attachment: { // can be img, pdf etc...
-        type : [{
-            url: String,
-            mimeType: String,
-            size: Number
-        }]
-    }
+    attachments: [
+      {
+        url : {type: String, required: true},
+        pubclicId : { type: String, required: true}
+      },
+     
+    ],
   },
   { timestamps: true },
 );

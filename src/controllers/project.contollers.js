@@ -142,7 +142,7 @@ const addMemberToProject = async (req, res) => {
     throw new ApiError(404, "User not found");
   }
 
-  const member = await ProjectMember.findOneAndUpdate(
+  const member =  await ProjectMember.findOneAndUpdate(
     {
       // filter
       project: new mongoose.Types.ObjectId(projectID),
